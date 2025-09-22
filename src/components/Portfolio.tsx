@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useMobileMenu } from "@/hooks/use-mobile-menu";
 import profileImage from "@/assets/rajat-profile.jpg";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -106,8 +107,25 @@ const Portfolio = () => {
               ))}
             </div>
             
-            <div className="flex items-center space-x-3">
-              <Button variant="outline" size="sm" className="hidden sm:flex">
+            {/* Mobile Menu Button */}
+            <div className="md:hidden">
+              <Button 
+                variant="ghost" 
+                size="sm"
+                onClick={() => {
+                  const menu = document.getElementById('mobile-menu');
+                  menu?.classList.toggle('hidden');
+                }}
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </Button>
+            </div>
+            
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center space-x-3">
+              <Button variant="outline" size="sm" className="flex">
                 <Download className="mr-2 h-4 w-4" />
                 Resume
               </Button>
@@ -115,6 +133,22 @@ const Portfolio = () => {
                 <Mail className="mr-2 h-4 w-4" />
                 Contact
               </Button>
+            </div>
+
+            {/* Mobile Menu */}
+            <div id="mobile-menu" className="hidden fixed top-[4rem] left-0 right-0 bg-background/95 backdrop-blur-md border-b border-glass-border p-4 md:hidden">
+              {["hero", "about", "skills", "experience", "projects", "contact"].map((section) => (
+                <button
+                  key={section}
+                  onClick={() => {
+                    scrollToSection(section);
+                    document.getElementById('mobile-menu')?.classList.add('hidden');
+                  }}
+                  className="block w-full text-left px-4 py-2 text-sm hover:bg-primary/10 rounded-lg capitalize"
+                >
+                  {section}
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -129,19 +163,19 @@ const Portfolio = () => {
           <div className="absolute bottom-60 left-32 w-20 h-20 border border-secondary/20 rounded-lg animate-float" style={{ animationDelay: "2s" }}></div>
         </div>
 
-        <div className="container mx-auto px-6 flex items-center justify-between max-w-6xl">
+        <div className="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between max-w-6xl gap-8 md:gap-0">
           {/* Left side - Photo */}
-          <div className="flex-1 flex justify-center md:justify-start animate-slide-in-left">
+          <div className="w-full md:w-1/2 flex justify-center md:justify-start animate-slide-in-left">
             <div className="relative">
-              <div className="w-80 h-80 md:w-96 md:h-[450px] rounded-2xl overflow-hidden glass-card hover-lift">
+              <div className="w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-[450px] rounded-2xl overflow-hidden glass-card hover-lift">
                 <img 
                   src={profileImage} 
                   alt="Rajat Shukla - Data Science & AI Developer"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
-              <div className="absolute -bottom-4 -right-4 w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center glow-primary">
-                <Brain className="h-8 w-8 text-white" />
+              <div className="absolute -bottom-4 -right-4 w-12 h-12 sm:w-16 sm:h-16 bg-gradient-primary rounded-full flex items-center justify-center glow-primary">
+                <Brain className="h-6 w-6 sm:h-8 sm:w-8 text-white" />
               </div>
             </div>
           </div>
@@ -242,11 +276,11 @@ const Portfolio = () => {
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="py-20">
-        <div className="container mx-auto px-6">
-          <h2 className="text-4xl font-bold text-center mb-16 gradient-text">Skills & Expertise</h2>
+      <section id="skills" className="py-16 sm:py-20">
+        <div className="container mx-auto px-4 sm:px-6">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16 gradient-text">Skills & Expertise</h2>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-6xl mx-auto">
             {skills.map((skill, index) => (
               <Card key={skill.name} className="glass-card hover-lift animate-slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
                 <div className="p-6">

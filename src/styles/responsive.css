@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* Mobile-first responsive classes */
+  .responsive-container {
+    @apply container mx-auto px-4 sm:px-6;
+  }
+
+  .responsive-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6;
+  }
+
+  .responsive-heading {
+    @apply text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16;
+  }
+
+  .responsive-section {
+    @apply py-16 sm:py-20;
+  }
+
+  .mobile-menu-link {
+    @apply block w-full text-left px-4 py-2 text-sm hover:bg-primary/10 rounded-lg capitalize transition-colors;
+  }
+
+  .button-full-mobile {
+    @apply w-full sm:w-auto;
+  }
+
+  /* Responsive text sizes */
+  .hero-title {
+    @apply text-4xl sm:text-5xl md:text-6xl font-bold;
+  }
+
+  .hero-subtitle {
+    @apply text-xl sm:text-2xl;
+  }
+
+  .card-title {
+    @apply text-lg sm:text-xl font-semibold;
+  }
+
+  .card-text {
+    @apply text-sm sm:text-base;
+  }
+}
+
+/* Animation classes */
+.hover-lift {
+  @apply transition-transform duration-300 hover:-translate-y-1;
+}
+
+.glass-effect {
+  @apply backdrop-blur-md bg-background/80;
+}
+
+/* Responsive padding for navigation */
+.nav-padding {
+  @apply pt-20 sm:pt-24 md:pt-32;
+}
