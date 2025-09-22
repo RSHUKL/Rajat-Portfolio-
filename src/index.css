@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Rajat Shukla Portfolio Design System - Dark theme with neon gradients and glassmorphism
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Professional dark base colors */
+    --background: 220 20% 8%;
+    --foreground: 220 15% 95%;
+
+    /* Professional glass cards */
+    --card: 220 20% 12%;
+    --card-foreground: 220 15% 95%;
+    --glass: 220 20% 16%;
+    --glass-border: 220 20% 24%;
+
+    /* Popover */
+    --popover: 220 20% 12%;
+    --popover-foreground: 220 15% 95%;
+
+    /* Professional primary - Deep Blue */
+    --primary: 220 80% 55%;
+    --primary-foreground: 220 15% 95%;
+    --primary-glow: 220 80% 65%;
+
+    /* Professional secondary - Slate Blue */
+    --secondary: 225 25% 35%;
+    --secondary-foreground: 220 15% 95%;
+    --secondary-glow: 225 25% 45%;
+
+    /* Accent - Professional Cyan */
+    --accent: 195 85% 45%;
+    --accent-foreground: 220 15% 95%;
+    --accent-glow: 195 85% 55%;
+
+    /* Muted */
+    --muted: 220 15% 20%;
+    --muted-foreground: 220 12% 65%;
+
+    /* Status colors */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 220 15% 95%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 220 15% 95%;
+
+    /* Borders and inputs */
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 220 80% 55%;
+
+    --radius: 1rem;
+
+    /* Professional gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(220 80% 55%), hsl(195 85% 45%));
+    --gradient-secondary: linear-gradient(135deg, hsl(225 25% 35%), hsl(220 80% 55%));
+    --gradient-accent: linear-gradient(135deg, hsl(195 85% 45%), hsl(225 25% 35%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 20% 8%), hsl(220 20% 12%), hsl(220 20% 8%));
+    
+    /* Professional glassmorphism */
+    --glass-bg: hsla(220, 20%, 16%, 0.3);
+    --glass-border: hsla(220, 20%, 24%, 0.2);
+    --glass-blur: blur(12px);
+    
+    /* Professional shadows and glows */
+    --shadow-glow-primary: 0 0 15px hsla(220, 80%, 55%, 0.2);
+    --shadow-glow-secondary: 0 0 15px hsla(225, 25%, 35%, 0.2);
+    --shadow-glow-accent: 0 0 15px hsla(195, 85%, 45%, 0.2);
+    --shadow-card: 0 4px 24px hsla(220, 20%, 8%, 0.4);
+    
+    /* Subtle animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    background: var(--gradient-hero);
+  }
+  
+  /* Glassmorphism utilities */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+  }
+  
+  .glass-card {
+    @apply glass rounded-2xl p-6 shadow-lg;
+    box-shadow: var(--shadow-card);
+  }
+  
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: var(--shadow-glow-primary);
+  }
+  
+  .glow-secondary {
+    box-shadow: var(--shadow-glow-secondary);
+  }
+  
+  .glow-accent {
+    box-shadow: var(--shadow-glow-accent);
+  }
+  
+  /* 3D Transform utilities */
+  .transform-3d {
+    transform-style: preserve-3d;
+  }
+  
+  .rotate-y-12 {
+    transform: perspective(1000px) rotateY(12deg);
+  }
+  
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-8px) perspective(1000px) rotateY(5deg);
+  }
+  
+  /* Floating animation */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-10px) rotate(1deg); }
+    66% { transform: translateY(5px) rotate(-1deg); }
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  /* Pulse glow animation */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: var(--shadow-glow-primary); }
+    50% { box-shadow: 0 0 30px hsla(217, 91%, 60%, 0.6); }
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
